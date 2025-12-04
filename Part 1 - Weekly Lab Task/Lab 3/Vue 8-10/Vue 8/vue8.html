@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Vue Mastery</title>
+    <!-- Import Styles -->
+    <link rel="stylesheet" href="./styles.css" />
+    <!-- Import Vue.js -->
+    <script src="https://unpkg.com/vue@3.0.11/dist/vue.global.js"></script>
+  </head>
+  <body>
+    <div id="app">
+      <div class="nav-bar">
+        <p>{{ name }} | {{ id }}</p> 
+      </div>
+
+      <div class="cart">Cart({{ cart }})</div> 
+
+      <div class="product-display">
+        <div class="product-container">
+          <div class="product-image">
+            <img v-bind:src="image"> 
+          </div>
+          
+          <!-- Task -->
+          <div class="product-info">
+            <h1>{{ title }}</h1>
+
+            <p>{{ sale }}</p> <!-- Task 8 Challenge -->
+
+            <p v-if="inStock">In Stock</p>
+            <p v-else>Out of Stock</p>
+            <ul>
+              <li v-for="detail in details">{{ detail }}</li>
+            </ul>
+            
+            <!-- Task -->
+            <div 
+              v-for="(variant, index) in variants" 
+              :key="variant.id" 
+              @mouseover="updateVariants(index)" 
+              class="color-circle" 
+              :style="{backgroundColor:variant.color}">
+            </div>
+            <button 
+              class="button"  
+              :class="{disabledButton: !inStock}" 
+              :disabled="!inStock"
+              @click="addToCart">
+              Add to Cart
+            </button> 
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Import Js -->
+    <script src="./script.js"></script>
+    <!-- Mount Js -->
+     <script>
+        const mountedApp = app.mount('#app')  
+     </script>
+  </body>
+</html>
